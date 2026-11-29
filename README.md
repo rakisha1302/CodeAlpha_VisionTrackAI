@@ -1,4 +1,8 @@
-<p align="center"><img src="assets/banner.svg" alt="VisionTrack AI banner" width="100%"></p>
+# 🎯 VisionTrack AI – Intelligent Object Detection & Tracking
+
+<p align="center">
+  <img src="assets/banner.svg" alt="VisionTrack AI Banner" width="100%">
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
@@ -6,98 +10,231 @@
   <img src="https://img.shields.io/badge/OpenCV-4.x-5C3EE8?logo=opencv&logoColor=white">
   <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white">
   <img src="https://img.shields.io/badge/License-MIT-green">
+  <img src="https://img.shields.io/badge/Internship-CodeAlpha-orange">
 </p>
 
-# 🎯 VisionTrack AI – Object Detection and Tracking
+<h3 align="center">🚀 See. Detect. Track. Analyze.</h3>
 
-VisionTrack AI is a computer vision application that detects and tracks multiple objects — **people, cars, buses, bicycles** and more — in images and videos using **YOLO** and **OpenCV**, with a polished **Streamlit** dashboard.
+<p align="center">
+  An AI-powered computer vision platform for detecting, tracking, and analyzing multiple objects in images and videos using YOLO and OpenCV.
+</p>
 
-## ✨ Features
+<p align="center">
+  <a href="https://codealphavisiontrackaigit.streamlit.app/">
+    <img src="https://img.shields.io/badge/🚀%20LIVE%20DEMO-Launch%20VisionTrack%20AI-6C3BAA?style=for-the-badge" alt="Live Demo">
+  </a>
+</p>
 
-| Feature | Details |
+---
+
+## 🌍 Live Application
+
+Experience VisionTrack AI directly in your browser:
+
+**[🎯 Launch VisionTrack AI – Live Demo](https://codealphavisiontrackaigit.streamlit.app/)**
+
+## 📌 Project Overview
+
+**VisionTrack AI** is an intelligent computer vision application developed using Python, YOLO, OpenCV, and Streamlit.
+
+The platform detects and tracks multiple objects, including people, cars, buses, bicycles, and other supported object classes in images and videos.
+
+It combines AI-powered object detection with multi-object tracking and analytics through an interactive Streamlit dashboard.
+
+## ✨ Key Features
+
+| Feature | Description |
 |---|---|
-| 🖼️ Image detection | Bounding boxes, labels, confidence, downloadable result |
-| 🎬 Video tracking | Unique IDs per object (ByteTrack / BoT-SORT), motion trails |
-| 🔢 Object counting | Unique objects per class, objects per frame, peak count |
-| ➖ Virtual line counter | Count objects crossing a line (IN / OUT) |
-| 📷 Webcam mode | Live tracking from your camera |
-| 📊 Analytics dashboard | Metrics, charts, track log, CSV export |
-| ⚡ Configurable | Model size, confidence, IoU, class presets, resize / frame limits |
-| 💻 CLI | Batch-process files without the UI |
+| 🖼️ Image Detection | Detects objects with bounding boxes, labels, and confidence scores |
+| 🎬 Video Tracking | Tracks objects using ByteTrack and BoT-SORT |
+| 🔢 Object Counting | Counts unique objects and displays class-based statistics |
+| ➖ Virtual Line Counter | Tracks objects crossing a virtual line |
+| 📷 Webcam Mode | Supports live camera-based object tracking |
+| 📊 Analytics Dashboard | Displays metrics, charts, and tracking logs |
+| 📁 CSV Export | Exports tracking analytics |
+| ⚙️ Configurable Settings | Adjusts model size, confidence, IoU, and tracking parameters |
+| 💻 Command-Line Interface | Supports batch processing through CLI |
 
-## 🧱 Tech Stack
-Python · Ultralytics YOLOv8 · OpenCV · Streamlit · Pandas · imageio-ffmpeg
+## 🛠️ Technology Stack
 
-## 🚀 Quick Start
+- **Python** – Core programming language
+- **Ultralytics YOLOv8** – Object detection and tracking
+- **OpenCV** – Image and video processing
+- **Streamlit** – Interactive dashboard
+- **Pandas** – Data analysis and reporting
+- **NumPy** – Numerical processing
+- **imageio-ffmpeg** – Video processing support
+
+## 📂 Project Structure
+
+```text
+VisionTrack-AI/
+│
+├── app.py
+├── cli.py
+├── requirements.txt
+│
+├── visiontrack/
+│   ├── config.py
+│   ├── detector.py
+│   ├── stats.py
+│   ├── annotator.py
+│   └── video.py
+│
+├── tests/
+│   └── test_stats.py
+│
+├── scripts/
+│   └── download_samples.py
+│
+├── assets/
+│   └── banner.svg
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── Dockerfile
+├── run.sh
+├── run.bat
+├── LICENSE
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-# 1. (optional) create a virtual environment
+git clone https://github.com/rakisha1302/CodeAlpha_VisionTrackAI.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd CodeAlpha_VisionTrackAI
+```
+
+### 3. Create a virtual environment (optional)
+
+```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+```
 
-# 2. install
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# 3. launch the dashboard
+### 5. Launch the application
+
+```bash
 streamlit run app.py
 ```
-Or just run `./run.sh` (Linux/macOS) / `run.bat` (Windows).
-YOLO weights (`yolov8n.pt`, ~6 MB) download automatically on first run.
 
-### Command line
+Open the local URL displayed in your terminal.
+
+## 💻 Command-Line Usage
+
+Download optional sample images:
+
 ```bash
-python scripts/download_samples.py                        # optional sample images
+python scripts/download_samples.py
+```
+
+Run object detection:
+
+```bash
 python cli.py --source samples/bus.jpg --preset traffic
+```
+
+Run video processing:
+
+```bash
 python cli.py --source my_video.mp4 --preset traffic --line 0.55
 ```
-Results are saved in `outputs/`.
 
-### Docker
+Processed results are saved in the `outputs/` directory.
+
+## 🐳 Docker Support
+
+Build the Docker image:
+
 ```bash
 docker build -t visiontrack-ai .
+```
+
+Run the application:
+
+```bash
 docker run -p 8501:8501 visiontrack-ai
 ```
 
-## 🗂️ Project Structure
-```
-VisionTrack-AI/
-├── app.py                  # Streamlit dashboard
-├── cli.py                  # Command-line interface
-├── visiontrack/
-│   ├── config.py           # models, trackers, class presets
-│   ├── detector.py         # YOLO detection + tracking wrapper
-│   ├── stats.py            # counting, trails, line crossing, track log
-│   ├── annotator.py        # OpenCV drawing (corner boxes, HUD, trails)
-│   └── video.py            # video pipeline + H.264 export
-├── tests/test_stats.py     # unit tests (pytest)
-├── scripts/download_samples.py
-├── assets/banner.svg
-├── .streamlit/config.toml  # dark theme
-├── requirements.txt
-├── Dockerfile · run.sh · run.bat
-└── LICENSE
-```
-
 ## 🔍 How It Works
-1. **Detect** – YOLO predicts boxes, classes and confidences for every frame.
-2. **Track** – ByteTrack / BoT-SORT associates detections across frames → a persistent **ID** per object.
-3. **Count** – `TrackingStats` records unique IDs per class and counts line crossings.
-4. **Visualise** – `annotator.py` draws boxes, ID chips, trails and a HUD; Streamlit shows analytics.
 
-## 🌍 Real-World Applications
-🚦 Traffic monitoring · 🛡️ Smart surveillance · 👥 Crowd counting · 🚗 Vehicle tracking
+1. **Detection:** YOLO identifies objects and predicts their bounding boxes, classes, and confidence scores.
+2. **Tracking:** ByteTrack or BoT-SORT associates detections across video frames and maintains object IDs.
+3. **Counting:** Tracking statistics record unique objects, class-based counts, and virtual line crossings.
+4. **Visualization:** OpenCV draws bounding boxes, labels, tracking IDs, motion trails, and other visual elements.
+5. **Analytics:** Streamlit displays tracking metrics, charts, and downloadable reports.
 
-## 🛠️ Tips
-- **Slow on CPU?** Use `YOLOv8n`, lower *Resize width*, or set *Max frames*.
-- **Missing objects?** Lower the confidence threshold or pick a larger model.
-- **ID switches in crowds?** Try the **BoT-SORT** tracker.
-- Run tests: `pip install -r requirements-dev.txt && pytest`
+## 🌐 Real-World Applications
 
-## 🔮 Future Improvements
-Speed estimation · region/zone analytics · license-plate reading · custom-trained YOLO models · RTSP/IP-camera streams.
+- 🚦 Traffic monitoring
+- 👥 Crowd counting
+- 🚗 Vehicle tracking
+- 🏙️ Smart city analytics
+- 📊 Object movement analysis
+- 🛡️ Computer vision monitoring systems
+
+## 🛠️ Performance Tips
+
+- Use YOLOv8n for faster processing on CPU.
+- Reduce resize width to improve processing speed.
+- Adjust confidence thresholds to change detection sensitivity.
+- Use BoT-SORT when experimenting with tracking in crowded scenes.
+- Limit the maximum number of frames for longer videos.
+
+## 🔮 Future Enhancements
+
+- Object speed estimation
+- Region and zone-based analytics
+- Custom-trained YOLO models
+- RTSP and IP camera integration
+- Advanced traffic analytics
+
+## 🎓 CodeAlpha Internship
+
+| Detail | Information |
+|---|---|
+| Organization | CodeAlpha |
+| Program | Artificial Intelligence Internship |
+| Project | VisionTrack AI |
+| Domain | Computer Vision |
+
+## 👩‍💻 Developer
+
+**Rakisha R.**
+
+- GitHub: [@rakisha1302](https://github.com/rakisha1302)
+- Repository: [CodeAlpha_VisionTrackAI](https://github.com/rakisha1302/CodeAlpha_VisionTrackAI)
+- Live Demo: [VisionTrack AI](https://codealphavisiontrackaigit.streamlit.app/)
 
 ## 📄 License
-MIT — free to use for learning and portfolio projects.
+
+This project is licensed under the **MIT License**. See the `LICENSE` file for details.
 
 ---
-*Built as part of the CodeAlpha AI internship projects.*
+
+<p align="center">
+  <strong>🎯 VisionTrack AI</strong><br>
+  Intelligent Vision. Smarter Tracking. Better Insights.
+  <br><br>
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
